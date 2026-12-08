@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Propre | Détergents & Cosmétiques</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary-red: #DF3026;
+      --primary-red-dark: #B92219;
+      --primary-red-light: rgba(223, 48, 38, 0.08);
+      --bg-white: #FFFFFF;
+      --text-dark: #1E2229;
+      --text-muted: #5A6270;
+      --border-light: #EFEFEF;
+      --shadow-soft: 0 10px 30px rgba(223, 48, 38, 0.12);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* خلفية زخرفية خفيفة بألوان الشعار */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(223, 48, 38, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -100px;
+      right: -100px;
+    }
+
+    body::after {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(223, 48, 38, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+      bottom: -80px;
+      left: -80px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-white);
+      border-radius: 28px;
+      padding: 32px 22px 26px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+
+    /* أنيميشن الشعار */
+    .logo-wrapper {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 14px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: logoEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 logoFloat 4s ease-in-out 0.9s infinite;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(223, 48, 38, 0.22));
+      transition: transform 0.35s ease;
+    }
+
+    .logo-wrapper:hover img {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    @keyframes logoEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(-20px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.05) translateY(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    /* العنوان والهوك القصير */
+    .hook-badge {
+      display: inline-block;
+      background: var(--primary-red-light);
+      color: var(--primary-red);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary-red);
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .hook-text {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      padding: 0 10px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.35s forwards;
+    }
+
+    /* أزرار الإجراءات السريعة (حفظ الكونتاكت + حفظ الصفحة) */
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.45s forwards;
+    }
+
+    /* زر حفظ جهة الاتصال الرئيسي */
+    .btn-save-contact {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-red), var(--primary-red-dark));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulseGlow 2.8s infinite 1.2s;
+    }
+
+    .btn-save-contact:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(223, 48, 38, 0.28);
+    }
+
+    .btn-save-contact:active {
+      transform: scale(0.97);
+    }
+
+    /* لمعة متحركة فوق زر حفظ الكونتاكت */
+    .btn-save-contact::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-25deg);
+      animation: shine 3.5s infinite 1.5s;
+    }
+
+    /* زر حفظ الصفحة الثانوي */
+    .btn-save-page {
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--primary-red);
+      border: 2px solid var(--primary-red);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-save-page:hover {
+      background: var(--primary-red-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(223, 48, 38, 0.12);
+    }
+
+    .btn-save-page:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      35%, 100% { left: 150%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 25px rgba(223, 48, 38, 0.22); }
+      50% { box-shadow: 0 10px 32px rgba(223, 48, 38, 0.42); }
+    }
+
+    /* قائمة الأزرار والروابط */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border: 1.5px solid var(--border-light);
+      border-radius: 16px;
+      padding: 13px 16px;
+      transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .link-btn:nth-child(1) { animation-delay: 0.55s; }
+    .link-btn:nth-child(2) { animation-delay: 0.65s; }
+    .link-btn:nth-child(3) { animation-delay: 0.75s; }
+    .link-btn:nth-child(4) { animation-delay: 0.85s; }
+    .link-btn:nth-child(5) { animation-delay: 0.95s; }
+
+    .link-btn:hover {
+      border-color: var(--primary-red);
+      background: #FFF9F9;
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 10px 22px rgba(223, 48, 38, 0.12);
+    }
+
+    .link-btn:active {
+      transform: scale(0.98);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-red-light);
+      color: var(--primary-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: all 0.28s ease;
+    }
+
+    .link-btn:hover .icon-box {
+      background: var(--primary-red);
+      color: #FFFFFF;
+      transform: rotate(-6deg) scale(1.06);
+    }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .link-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .arrow-icon {
+      color: #B0B7C3;
+      font-size: 0.9rem;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .link-btn:hover .arrow-icon {
+      color: var(--primary-red);
+      transform: translateX(4px);
+    }
+
+    /* التذييل */
+    .footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.76rem;
+      color: #8D95A5;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 1.05s forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* إشعار التأكيد */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text-dark);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast i {
+      color: #4ADE80;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- الشعار مع الأنيميشن -->
+    <div class="logo-wrapper">
+      <img src="Logo-01.png" alt="Logo Maison Propre" />
+    </div>
+
+    <!-- الهوك القصير -->
+    <span class="hook-badge">Détergents & Cosmétiques</span>
+    <h1 class="brand-title">Maison Propre</h1>
+    <p class="hook-text">
+      La propreté et la fraîcheur au cœur de votre foyer ! ✨
+    </p>
+
+    <!-- أزرار الحفظ -->
+    <div class="quick-actions">
+      <!-- زر حفظ جهة الاتصال -->
+      <button id="saveContactBtn" class="btn-save-contact" type="button">
+        <i class="fa-solid fa-address-book"></i>
+        <span>Enregistrer le contact</span>
+      </button>
+
+      <!-- زر حفظ الصفحة -->
+      <button id="savePageBtn" class="btn-save-page" type="button">
+        <i class="fa-solid fa-bookmark"></i>
+        <span>Enregistrer la page</span>
+      </button>
+    </div>
+
+    <!-- أزرار التواصل والموقع -->
+    <div class="links-list">
+      <!-- الهاتف الأول -->
+      <a href="tel:+213667060699" class="link-btn">
+        <div class="link-left">
+          <div class="icon-box">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div class="link-info">
+            <span class="link-title">Appeler (Ligne 1)</span>
+            <span class="link-sub">0667 06 06 99</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+      </a>
+
+      <!-- الهاتف الثاني -->
+      <a href="tel:+213559150726" class="link-btn">
+        <div class="link-left">
+          <div class="icon-box">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <div class="link-info">
+            <span class="link-title">Appeler (Ligne 2)</span>
+            <span class="link-sub">0559 15 07 26</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+      </a>
+
+      <!-- إنستغرام -->
+      <a href="https://www.instagram.com/maison_propre_34?lqvp=Nng1NW13ajc5NWhk" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <div class="link-left">
+          <div class="icon-box">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+          <div class="link-info">
+            <span class="link-title">Instagram</span>
+            <span class="link-sub">@maison_propre_34</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+      </a>
+
+      <!-- فيسبوك -->
+      <a href="https://www.facebook.com/Detergent.Cosmetique.Bentouhami" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <div class="link-left">
+          <div class="icon-box">
+            <i class="fa-brands fa-facebook-f"></i>
+          </div>
+          <div class="link-info">
+            <span class="link-title">Facebook</span>
+            <span class="link-sub">Détergent & Cosmétique Bentouhami</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+      </a>
+
+      <!-- الموقع الجغرافي -->
+      <a href="https://maps.app.goo.gl/dT2eXG2eHaeC3HZF9?g_st=ic" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <div class="link-left">
+          <div class="icon-box">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="link-info">
+            <span class="link-title">Notre Adresse</span>
+            <span class="link-sub">Cité El Hadaik (El Koucha), Bordj Bou Arreridj</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+      </a>
+    </div>
+
+    <footer class="footer">
+      © 2026 Maison Propre — Bordj Bou Arreridj
+    </footer>
+  </main>
+
+  <!-- إشعار التأكيد -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Action effectuée !</span>
+  </div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // 1. حفظ جهة الاتصال (vCard)
+    document.getElementById('saveContactBtn').addEventListener('click', function () {
+      const vCardData = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Propre;Maison;;;',
+        'FN:Maison Propre',
+        'ORG:Maison Propre - Détergents & Cosmétiques',
+        'TEL;TYPE=CELL,VOICE:+213667060699',
+        'TEL;TYPE=CELL,VOICE:+213559150726',
+        'ADR;TYPE=WORK:;;Cité El Hadaik (El Koucha);Bordj Bou Arreridj;;34000;Algérie',
+        'URL:https://www.instagram.com/maison_propre_34',
+        'URL:https://www.facebook.com/Detergent.Cosmetique.Bentouhami',
+        'NOTE:Localisation Google Maps : https://maps.app.goo.gl/dT2eXG2eHaeC3HZF9?g_st=ic',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Maison_Propre.vcf');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Fiche contact téléchargée !');
+    });
+
+    // 2. حفظ الصفحة (مشاركة/إضافة للشاشة الرئيسية أو نسخ الرابط للمفضلة)
+    document.getElementById('savePageBtn').addEventListener('click', async function () {
+      const pageData = {
+        title: 'Maison Propre | Détergents & Cosmétiques',
+        text: 'Découvrez Maison Propre - Détergents & Cosmétiques à Bordj Bou Arreridj',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(pageData);
+          showToast('Page enregistrée / partagée !');
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            copyPageUrl();
+          }
+        }
+      } else {
+        copyPageUrl();
+      }
+    });
+
+    function copyPageUrl() {
+      const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+      const shortcut = isMac ? 'Cmd + D' : 'Ctrl + D';
+
+      if (navigator.clipboard && window.location.protocol.startsWith('http')) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast(`Lien copié ! Appuyez sur ${shortcut} pour mettre en favori`);
+        }).catch(() => {
+          showToast(`Appuyez sur ${shortcut} pour enregistrer la page`);
+        });
+      } else {
+        showToast(`Appuyez sur ${shortcut} pour enregistrer la page`);
+      }
+    }
+  </script>
+</body>
+</html>
